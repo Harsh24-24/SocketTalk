@@ -1,143 +1,76 @@
-<div align="center">
+# SocketTalk
 
-<img src="logo.svg" alt="logo" width="300" height="250">
-
-<h1 align="center" >Discord Clone</h1>
-
-![cntr](https://img.shields.io/github/contributors/issam-seghir/discord-clone?color=pink&style=for-the-badge)
-![pullreQ](https://img.shields.io/github/issues-pr/issam-seghir/discord-clone?color=orange&style=for-the-badge)
-![comt](https://img.shields.io/github/last-commit/issam-seghir/discord-clone?style=for-the-badge)
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://choosealicense.com/licenses/mit/)
-
-![frk](https://img.shields.io/github/forks/issam-seghir/discord-clone?style=flat-square)
-![str](https://img.shields.io/github/stars/issam-seghir/discord-clone?style=flat-square)
-![deploy](https://img.shields.io/website?down_color=red&down_message=down&style=flat-square&up_color=succes&up_message=up&url=https%3A%2F%2Fdiscord-clone.vercel.app)
-
-  <p align="center">
-
-  **Discord Clone | A Full-Featured Real Time (Video , Audio , Chat) Application Powered by Next.js, Socket io , LiveKit**
-  This project offers a robust and scalable solution for real-time communication,
-  emulating the core functionalities of Discord with a modern tech stack.
-    <br />
-    <br />
-    <!-- <a href="https://discord-clone-production-e15b.up.railway.app/">View Demo</a>-->
-   <a href="https://discord-clone.koyeb.app">View Demo</a>
-    .
-    <a href="https://github.com/issam-seghir/discord-clone/issues">Report Bug</a>
-    .
-    <a href="https://github.com/issam-seghir/discord-clone/pulls">Request Feature</a>
-  </p>
-
-<br>
-<hr>
-
-</div>
-
-<br>
-
-![alt text](mockup-desktop.png)
-![alt text](mockup-mobile.png)
-
-
-### Built With
-
-- ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white)
-- ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
-- ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-- ![Shadcn](https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
-- ![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-%23EC5990.svg?style=for-the-badge&logo=reacthookform&logoColor=white)
-- ![Zustand](https://img.shields.io/badge/zustand-FFA351.svg?style=for-the-badge&logo=zustand&logoColor=white)
-- ![Zod](https://img.shields.io/badge/zod-%233068b7.svg?style=for-the-badge&logo=zod&logoColor=white)
-- ![uploadthing](https://img.shields.io/badge/uploadthing-B91C1C?style=for-the-badge&logo=upload%20thing)
-- ![React Query](https://img.shields.io/badge/-React%20Query-FF4154?style=for-the-badge&logo=react%20query&logoColor=white)
-- ![Socket.io](https://img.shields.io/badge/Socket.io-black?style=for-the-badge&logo=socket.io&badgeColor=010101)
-- ![livekit](https://img.shields.io/badge/livekit-black?style=for-the-badge&logo=livekit)
-- ![Prisma](https://img.shields.io/badge/Prisma-011627?style=for-the-badge&logo=prisma&logoColor=white)
-- ![Clerk](https://img.shields.io/badge/Clerk-765eff.svg?style=for-the-badge&logo=clerk&logoColor=white)
+SocketTalk is a real-time communication app for server channels, direct messages, and audio and video calls. It builds on Issam Seghir’s Discord Clone project with a redesigned interface, a standalone WebSocket server, and in-app DM call invitations.
 
 ## Features
 
-- 🔒 **Authentication + Google Auth** With **Clerk**
-- 🎉 **Server** **creation** and customization
-- 📱 **Real-time** messaging using **Socket.io**
-- 📳**Websocket** **fallback**: **Polling** with alerts
-- 🚀 **Create** **Text**, **Audio** and **Video** call **Channels**
-- 📨 **Conversation** between members
-- 🎬 **Video** **Calls** between members
-- 🔊 **Audio** **Calls** between members
----
-- 🎁 **Send** **attachments** as messages using **UploadThing**
-- 🧨 **Delete** & **Edit** messages in **real time** for all users
-- 🔰 **Member management** (**Kick**, Role change **Guest** / **Moderator**)
-- 🔗 **Unique** **invite** **link** **generation** & full working invite system
-- ⛓ **Infinite** **loading** for **messages** in batches of 10 (**@tanstack/query**)
-- 🔍 **Search** **Command Line** Functionality
-- 🎨 **Theme Toggler** (Light /Dark mode)
-- 🚀 **Optimized SEO and Performance**: The project is optimized for SEO and performance using the latest Next.js features and best practices for **meta** tags and **Next/Image** && **site maps**.
-- 🎊 **Responsive Design**
+- Sign in with Clerk, including Google when configured.
+- Create servers and text, audio, and video channels. Invite users by link and manage member roles.
+- Send, edit, and delete channel messages and DMs. Load older messages on demand, attach files, and insert emojis.
+- Start a DM video call and send an incoming-call prompt to the other participant while they are connected to the app.
+- Search channels and members, switch between light and dark themes, and use the app on desktop or mobile.
 
+## How it works
 
+Next.js serves the UI and handles HTTP requests. Prisma reads and writes PostgreSQL. When a message is saved, the API sends a signed request to the standalone Socket.IO server, which pushes an event to connected recipients. The client updates its TanStack Query cache from that event. HTTP loads history and catches up after a reconnect. There is no continuous message polling.
 
-## Getting Started
+Socket.IO also delivers incoming-call invitations. LiveKit handles the microphone, camera, and screen sharing after participants join. UploadThing stores attachments and server images.
 
-First, run the development server:
+| Area | Technologies |
+| --- | --- |
+| Application | Next.js App Router and Pages API routes, React, TypeScript |
+| UI and state | Tailwind CSS, Radix UI, Lucide, next-themes, Zustand |
+| Forms and API data | React Hook Form, Zod, Axios, TanStack Query |
+| Data and authentication | PostgreSQL on Neon, Prisma, Clerk |
+| Real-time services | Socket.IO, LiveKit, UploadThing |
 
-1. Clone or Fork the repo
+## Run locally
 
-   ```sh
-   git clone https://github.com/issam-seghir/discord-clone.git
-   cd ./your_project
-   ```
+Use Node.js 22 and pnpm 10.33.0.
 
-2. Install Dependencies
+```sh
+git clone https://github.com/Harsh24-24/SocketTalk.git
+cd SocketTalk
+pnpm install --frozen-lockfile
+cp .env.example .env
+```
 
-   ```sh
-   npm install
-   ```
+Fill in the placeholders in `.env` before starting the app.
 
-3. rename `.env.example` file to `.env`
+| Environment variable | Value |
+| --- | --- |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Keys from your Clerk application |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | Keep the example paths `/sign-in` and `/sign-up` for local development |
+| `DATABASE_URL` | PostgreSQL connection URL from Neon or your local database |
+| `UPLOADTHING_TOKEN` | UploadThing v7 token |
+| `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | Keys from your LiveKit project |
+| `NEXT_PUBLIC_LIVEKIT_URL` | WebSocket project URL from that same LiveKit project |
 
-4. Start the server
+Keep `.env` private. Apply the existing migrations and generate Prisma Client.
 
-    ```sh
-    npm run dev
-    ```
+```sh
+pnpm exec prisma migrate deploy
+pnpm exec prisma generate
+```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Start the web app and the socket server in separate terminals from the project directory.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+pnpm dev
+```
 
-## Deploy on Vercel
+```sh
+pnpm dev:socket
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open [http://localhost:3000](http://localhost:3000). The local WebSocket server listens on `127.0.0.1:8000`. If you change the web origin or socket port, configure `SOCKET_APP_ORIGINS`, `SOCKET_PORT`, and `NEXT_PUBLIC_SOCKET_URL` accordingly.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Project layout
 
-<!-- CONTRIBUTING -->
-## Contributing
+- `src/app` contains pages, layouts, and App Router API handlers.
+- `src/pages/api/socket` contains the HTTP endpoints for writing channel messages and DMs.
+- `src/components`, `src/contexts`, and `src/hooks` contain the UI, providers, and chat behavior.
+- `socket-server.cjs` runs the standalone WebSocket service.
+- `prisma` contains the database schema and migrations.
 
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-Don't forget to give the project a star! Thanks again!
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-<!-- LICENSE -->
-## License
-
-Distributed under the MIT License. See `LICENSE.txt` for more information.
-
-
-## State
-[![Stargazers over time](https://starchart.cc/issam-seghir/discord-clone.svg?variant=adaptive)](https://starchart.cc/issam-seghir/discord-clone)
-
-
-## Support Me
-
-<a href="https://www.buymeacoffee.com/issam.seghir" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy ma A Coffee" style="width: 174px !important;height: 41px !important;box-shadow: 0 3px 2px 0 rgb(190 190 190 / 50%) !important;" ></a>
-</div>
+Run `pnpm exec tsc --noEmit` for a type check or `pnpm build` for a production build.
