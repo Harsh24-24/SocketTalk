@@ -9,7 +9,7 @@
 	"scripts": {
 		"dev": "next dev",
 		"dev:socket": "node --env-file=.env socket-server.cjs",
-		"build": "next build --webpack",
+		"build": "prisma generate && next build --webpack",
 		"start": "next start",
 		"lint": "eslint .",
 		"setup": "npx prisma migrate dev -n initial-setup && npx prisma db seed"
